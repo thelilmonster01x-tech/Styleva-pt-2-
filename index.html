@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Styleva — Fashion, Beauty, Skincare & Wellness</title>
+  <meta name="description" content="Discover fashion, beauty, skincare and wellness products with personalized outfit recommendations, virtual try-on, lookbooks, and routine builders." />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/styleva-icon.svg" />
+
+  <!-- Google Fonts: JetBrains Mono, Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom Styleva Design System CSS -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- High Density System Monitor Topbar -->
+  <div class="high-density-topbar">
+    <div class="container d-flex justify-content-between align-items-center py-1">
+      <div class="d-flex align-items-center gap-3">
+        <span class="hd-accent-cyan font-mono fw-bold">VESTA-9 // STYLEVA CORE MONITOR</span>
+        <span class="hd-status-online font-mono">● ONLINE</span>
+        <span class="d-none d-md-inline hd-text-muted font-mono">Uptime: 412:18:04</span>
+        <span class="d-none d-lg-inline hd-text-muted font-mono">Region: GLOBAL-US-E</span>
+      </div>
+      <div class="d-flex align-items-center gap-4">
+        <span class="d-none d-sm-inline hd-text-muted font-mono">Search Cmd [^K]</span>
+        <div class="hd-progress-track d-none d-md-block" style="width: 80px; height: 6px; background: #1A1A1C; border-radius: 10px; overflow: hidden;">
+          <div style="width: 75%; height: 100%; background: #38BDF8;"></div>
+        </div>
+        <span class="text-white font-mono small">14:52:01 UTC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       1. NAVBAR
+       ========================================== -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-styleva">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/assets/logo/styleva-logo-white.svg" alt="Styleva Logo" class="brand-logo-img" />
+      </a>
+
+      <!-- Right Action Controls for Mobile -->
+      <div class="d-flex align-items-center gap-2 d-lg-none ms-auto me-2">
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Theme" title="Switch Theme">
+          <i class="bi bi-moon-fill theme-icon-mobile"></i>
+        </button>
+        <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#ordersModal" aria-label="My Orders" title="My Orders">
+          <i class="bi bi-receipt"></i>
+          <span class="badge-count orders-count-badge" style="display:none;">0</span>
+        </button>
+        <button class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge-count cart-count-badge" style="display:none;">0</span>
+        </button>
+        <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#wishlistModal" aria-label="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge-count wishlist-count-badge" style="display:none;">0</span>
+        </button>
+      </div>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavOffcanvas" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-center">
+          <li class="nav-item"><a class="nav-link nav-link-styleva active" href="#heroSection">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-styleva" href="#shopSection">Shop</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-styleva" href="#outfitsSection">Outfits</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-styleva" href="#beautySection">Beauty</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-styleva" href="#skincareSection">Skincare</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-styleva" href="#wellnessSection">Wellness</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-styleva" href="#" data-bs-toggle="modal" data-bs-target="#ordersModal">Orders</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-styleva" href="#contactSection">Contact Me</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+            <i class="bi bi-moon-fill" id="themeIcon"></i>
+          </button>
+          <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search" title="Search">
+            <i class="bi bi-search"></i>
+          </button>
+          <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#ordersModal" aria-label="My Orders" title="My Orders">
+            <i class="bi bi-receipt"></i>
+            <span class="badge-count orders-count-badge" style="display:none;">0</span>
+          </button>
+          <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#wishlistModal" aria-label="Wishlist" title="Wishlist">
+            <i class="bi bi-heart"></i>
+            <span class="badge-count wishlist-count-badge" style="display:none;">0</span>
+          </button>
+          <button class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Shopping Bag" title="Shopping Bag">
+            <i class="bi bi-bag"></i>
+            <span class="badge-count cart-count-badge" style="display:none;">0</span>
+          </button>
+          <a href="#styleQuizSection" class="btn btn-styleva-primary ms-1">
+            <i class="bi bi-stars"></i> Find My Style
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       2. HERO SECTION
+       ========================================== -->
+  <section id="heroSection" class="hero-section">
+    <div class="hero-bg-glow"></div>
+    <div class="container position-relative z-1">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="badge px-3 py-2 rounded-pill bg-white text-dark border shadow-sm mb-3">
+            <i class="bi bi-sparkles text-rose me-1" style="color: var(--styleva-rose);"></i> Modern Fashion & Beauty Platform
+          </span>
+          <h1 class="hero-title font-heading">
+            Your Style.<br />Your Look.<br /><span style="color: var(--styleva-rose);">Your Way.</span>
+          </h1>
+          <p class="lead text-muted mb-4" style="font-size: 1.15rem;">
+            Discover outfits, beauty essentials, skincare and wellness products curated around your personal style and daily confidence.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#shopSection" class="btn btn-styleva-primary">
+              Explore Styleva <i class="bi bi-arrow-right me-1"></i>
+            </a>
+            <a href="#styleQuizSection" class="btn btn-styleva-outline">
+              <i class="bi bi-sliders me-1"></i> Find My Style
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-img-wrapper">
+            <img src="/src/assets/images/styleva_hero_banner_1786587844054.jpg" alt="Styleva Editorial Fashion Banner" class="hero-img" referrerPolicy="no-referrer" />
+            
+            <div class="floating-badge floating-badge-1">
+              <div class="rounded-circle bg-rose-subtle p-2 text-rose" style="background: var(--styleva-blush); color: var(--styleva-deep-rose);">
+                <i class="bi bi-magic fs-4"></i>
+              </div>
+              <div>
+                <h6 class="mb-0 font-heading" style="font-size: 0.9rem;">Personalized Outfits</h6>
+                <small class="text-muted">Smart Style Matcher</small>
+              </div>
+            </div>
+
+            <div class="floating-badge floating-badge-2">
+              <div class="rounded-circle bg-dark text-white p-2">
+                <i class="bi bi-camera fs-4"></i>
+              </div>
+              <div>
+                <h6 class="mb-0 font-heading" style="font-size: 0.9rem;">Virtual Fitting</h6>
+                <small class="text-muted">Try Before You Buy</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. QUICK CATEGORY SHORTCUTS
+       ========================================== -->
+  <section class="py-5 bg-white border-bottom">
+    <div class="container">
+      <div class="row g-3 justify-content-center">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Fashion')">
+            <span class="category-icon">👗</span>
+            <p class="category-name">Women</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Fashion')">
+            <span class="category-icon">👔</span>
+            <p class="category-name">Men</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Shoes')">
+            <span class="category-icon">👟</span>
+            <p class="category-name">Shoes</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Bags')">
+            <span class="category-icon">👜</span>
+            <p class="category-name">Bags</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Accessories')">
+            <span class="category-icon">💎</span>
+            <p class="category-name">Accessories</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Makeup')">
+            <span class="category-icon">💄</span>
+            <p class="category-name">Makeup</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Skincare')">
+            <span class="category-icon">🧴</span>
+            <p class="category-name">Skincare</p>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto" style="min-width: 130px;">
+          <div class="category-shortcut-card" onclick="filterByMainCategory('Wellness')">
+            <span class="category-icon">🌿</span>
+            <p class="category-name">Wellness</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. PERSONAL STYLE RECOMMENDATION (QUIZ)
+       ========================================== -->
+  <section id="styleQuizSection" class="py-5" style="background: var(--styleva-mist);">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-4">
+        <div class="col-lg-8">
+          <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Style Assistant</span>
+          <h2 class="font-heading display-6 mt-1 mb-2">Find Your Style</h2>
+          <p class="text-muted">Tell Styleva what you love and discover looks curated specifically for you.</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="quiz-container">
+            <!-- Step 1 -->
+            <div class="mb-4">
+              <label class="form-label font-heading fw-bold fs-5 mb-3">1. What aesthetic or style do you prefer?</label>
+              <div class="row g-3">
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn selected" data-quiz-type="style" data-quiz-value="Casual">
+                    Casual <i class="bi bi-check-circle-fill text-rose"></i>
+                  </button>
+                </div>
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn" data-quiz-type="style" data-quiz-value="Streetwear">
+                    Streetwear <i class="bi bi-circle"></i>
+                  </button>
+                </div>
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn" data-quiz-type="style" data-quiz-value="Minimal">
+                    Minimal <i class="bi bi-circle"></i>
+                  </button>
+                </div>
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn" data-quiz-type="style" data-quiz-value="Elegant">
+                    Elegant <i class="bi bi-circle"></i>
+                  </button>
+                </div>
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn" data-quiz-type="style" data-quiz-value="Sporty">
+                    Sporty <i class="bi bi-circle"></i>
+                  </button>
+                </div>
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn" data-quiz-type="style" data-quiz-value="Trendy">
+                    Trendy <i class="bi bi-circle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="mb-4">
+              <label class="form-label font-heading fw-bold fs-5 mb-3">2. What occasion are you shopping for?</label>
+              <div class="row g-3">
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn selected" data-quiz-type="occasion" data-quiz-value="Everyday">
+                    Everyday
+                  </button>
+                </div>
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn" data-quiz-type="occasion" data-quiz-value="Work/Office">
+                    Work / Office
+                  </button>
+                </div>
+                <div class="col-6 col-md-4">
+                  <button class="quiz-option-btn quiz-step-btn" data-quiz-type="occasion" data-quiz-value="Weekend Party">
+                    Weekend Party
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <button class="btn btn-styleva-primary px-5 py-3 fs-6" onclick="generateStyleRecommendations()">
+                <i class="bi bi-magic me-2"></i> Show My Recommendations
+              </button>
+            </div>
+
+            <!-- Recommendation Result Container -->
+            <div id="quizRecommendationResult" class="mt-5 pt-4 border-top" style="display: none;">
+              <div class="text-center mb-4">
+                <span class="badge bg-white text-dark border px-3 py-2 rounded-pill mb-2">Style Analysis Result</span>
+                <h3 id="recStyleTitle" class="font-heading">Curated Look for You</h3>
+                <p class="text-muted small">Based on your answers, here is a complete outfit and beauty ensemble.</p>
+              </div>
+              <div id="recItemsContainer" class="row g-3">
+                <!-- Dynamically populated via script.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. OUTFIT RECOMMENDATION SECTION
+       ========================================== -->
+  <section id="outfitsSection" class="py-5 bg-white">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-end justify-content-between mb-4">
+        <div>
+          <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Curated Bundles</span>
+          <h2 class="font-heading display-6 mt-1 mb-0">Recommended For You</h2>
+        </div>
+        <a href="#shopSection" class="btn btn-link text-dark fw-semibold text-decoration-none">
+          View All Outfits <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Outfit 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="outfit-card h-100">
+            <div class="position-relative" style="height: 280px;">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" class="w-100 h-100 object-fit-cover" alt="Everyday Street Look" />
+              <span class="position-absolute top-0 start-0 m-3 badge bg-dark text-white px-3 py-2">Everyday Street</span>
+            </div>
+            <div class="p-4">
+              <h5 class="font-heading mb-2">The Urban Street Edit</h5>
+              <p class="text-muted small mb-3">Oversized street jacket paired with wide-leg trousers, chunky sneakers, and rose lip gloss.</p>
+              <div class="d-flex flex-wrap gap-1 mb-4">
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Jacket</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Trousers</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Sneakers</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Lip Gloss</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                <div>
+                  <small class="text-muted d-block">Total Outfit Price</small>
+                  <span class="fw-bold text-rose fs-5" style="color: var(--styleva-deep-rose);">₦144,500</span>
+                </div>
+                <button class="btn btn-styleva-dark btn-sm" onclick="addToCart(1); addToCart(3); addToCart(4);">Shop Look</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outfit 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="outfit-card h-100">
+            <div class="position-relative" style="height: 280px;">
+              <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80" class="w-100 h-100 object-fit-cover" alt="Minimalist Chic Look" />
+              <span class="position-absolute top-0 start-0 m-3 badge bg-dark text-white px-3 py-2">Minimalist Chic</span>
+            </div>
+            <div class="p-4">
+              <h5 class="font-heading mb-2">Monochrome Satin Glam</h5>
+              <p class="text-muted small mb-3">Silk satin evening slip dress accompanied by stiletto strap heels, gold hoops, and rose blush.</p>
+              <div class="d-flex flex-wrap gap-1 mb-4">
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Slip Dress</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Heels</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Gold Hoops</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Blush</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                <div>
+                  <small class="text-muted d-block">Total Outfit Price</small>
+                  <span class="fw-bold text-rose fs-5" style="color: var(--styleva-deep-rose);">₦143,500</span>
+                </div>
+                <button class="btn btn-styleva-dark btn-sm" onclick="addToCart(2); addToCart(15); addToCart(9);">Shop Look</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outfit 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="outfit-card h-100">
+            <div class="position-relative" style="height: 280px;">
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" class="w-100 h-100 object-fit-cover" alt="Soft Girl Edit" />
+              <span class="position-absolute top-0 start-0 m-3 badge bg-dark text-white px-3 py-2">Soft Girl Edit</span>
+            </div>
+            <div class="p-4">
+              <h5 class="font-heading mb-2">Weekend Blush Harmony</h5>
+              <p class="text-muted small mb-3">Oversized ribbed sweater with leather crossbody bag, gold hoops, and radiant skincare serum.</p>
+              <div class="d-flex flex-wrap gap-1 mb-4">
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Sweater</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Crossbody</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Gold Hoops</span>
+                <span class="outfit-item-chip"><i class="bi bi-check2"></i> Serum</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                <div>
+                  <small class="text-muted d-block">Total Outfit Price</small>
+                  <span class="fw-bold text-rose fs-5" style="color: var(--styleva-deep-rose);">₦124,000</span>
+                </div>
+                <button class="btn btn-styleva-dark btn-sm" onclick="addToCart(10); addToCart(5); addToCart(9);">Shop Look</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. COMPLETE OUTFIT COMBINATIONS
+       ========================================== -->
+  <section class="py-5" style="background: var(--styleva-mist);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Interactive Lookbook</span>
+        <h2 class="font-heading display-6 mt-1 mb-2">Complete The Look</h2>
+        <p class="text-muted">See how garments, shoes, bags, and makeup harmonize into a unified aesthetic.</p>
+      </div>
+
+      <div class="row align-items-center g-4 bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+        <div class="col-lg-6">
+          <div class="position-relative rounded-4 overflow-hidden shadow">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" class="w-100 object-fit-cover" style="height: 480px;" alt="Look 01 Outfit" />
+            <div class="position-absolute bottom-0 start-0 m-4 p-3 bg-white bg-opacity-90 backdrop-blur rounded-3">
+              <span class="fw-bold fs-5 font-heading">LOOK 01 — Modern Executive</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <h3 class="font-heading mb-3">Structured Elegance Ensemble</h3>
+          <p class="text-muted mb-4">Tailored blazer paired with wide-leg trousers, leather crossbody, minimalist gold hoops, and hydrating glow serum for a flawless workday transition.</p>
+
+          <div class="vstack gap-3 mb-4">
+            <div class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-light">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-check-circle-fill text-rose fs-5" style="color: var(--styleva-rose);"></i>
+                <div>
+                  <h6 class="mb-0 font-heading">Wide-Leg Tailored Trousers</h6>
+                  <small class="text-muted">High-waisted pleated fit</small>
+                </div>
+              </div>
+              <span class="fw-bold">₦32,000</span>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-light">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-check-circle-fill text-rose fs-5" style="color: var(--styleva-rose);"></i>
+                <div>
+                  <h6 class="mb-0 font-heading">Chic Leather Crossbody Bag</h6>
+                  <small class="text-muted">Blush Rose soft leather</small>
+                </div>
+              </div>
+              <span class="fw-bold">₦48,000</span>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-light">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-check-circle-fill text-rose fs-5" style="color: var(--styleva-rose);"></i>
+                <div>
+                  <h6 class="mb-0 font-heading">Radiant Glow Hydrating Serum</h6>
+                  <small class="text-muted">Hyaluronic moisture shield</small>
+                </div>
+              </div>
+              <span class="fw-bold">₦22,000</span>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between border-top pt-3">
+            <div>
+              <span class="text-muted small">Combined Look Total</span>
+              <h4 class="font-heading mb-0 text-rose" style="color: var(--styleva-deep-rose);">₦102,000</h4>
+            </div>
+            <button class="btn btn-styleva-primary" onclick="addToCart(3); addToCart(5); addToCart(7);">
+              <i class="bi bi-bag-check me-2"></i> Shop Complete Outfit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       7. FASHION SHOPPING SECTION (PRODUCTS GRID)
+       ========================================== -->
+  <section id="shopSection" class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Curated Catalog</span>
+        <h2 class="font-heading display-6 mt-1 mb-2">Shop Styleva Collection</h2>
+        <p class="text-muted">Explore high-quality clothing, shoes, bags, accessories, makeup, skincare and wellness products.</p>
+      </div>
+
+      <!-- Filter Controls Bar -->
+      <div class="row g-3 align-items-center mb-4 bg-light p-3 rounded-4">
+        <div class="col-12 col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+            <input type="text" id="productSearchInput" class="form-control border-start-0" placeholder="Search dresses, serums, bags..." />
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <select id="filterCategory" class="form-select">
+            <option value="All">All Categories</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Bags">Bags</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Makeup">Makeup</option>
+            <option value="Skincare">Skincare</option>
+            <option value="Wellness">Wellness</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <select id="filterSort" class="form-select">
+            <option value="featured">Sort by: Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-2 text-md-end">
+          <span id="productResultsCount" class="fw-semibold text-muted small">0 Products</span>
+        </div>
+      </div>
+
+      <!-- Gender Filter Tabs -->
+      <div class="d-flex justify-content-center gap-2 mb-4">
+        <button class="btn btn-sm btn-styleva-dark tab-btn-gender active" onclick="filterByGenderTab('All', this)">All Collections</button>
+        <button class="btn btn-sm btn-styleva-outline tab-btn-gender" onclick="filterByGenderTab('Women', this)">Women</button>
+        <button class="btn btn-sm btn-styleva-outline tab-btn-gender" onclick="filterByGenderTab('Men', this)">Men</button>
+        <button class="btn btn-sm btn-styleva-outline tab-btn-gender" onclick="filterByGenderTab('Unisex', this)">Unisex</button>
+      </div>
+
+      <!-- Dynamic Product Grid -->
+      <div id="productGridContainer" class="row g-4">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       8. VIRTUAL TRY-ON STUDIO
+       ========================================== -->
+  <section id="virtualTryOnSection" class="py-5" style="background: var(--styleva-black); color: var(--styleva-white);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="badge bg-white text-dark px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-camera me-1"></i> Virtual Fitting Room
+          </span>
+          <h2 class="font-heading display-6 text-white mb-3">Try Before You Buy</h2>
+          <p class="text-white-50 mb-4">
+            Preview selected fashion, sunglasses, and makeup pieces on your photo before adding them to your bag.
+          </p>
+
+          <div class="mb-4">
+            <label class="form-label text-white fw-semibold mb-2">1. Select Item to Try On</label>
+            <select id="tryOnGarmentSelect" class="form-select bg-dark text-white border-secondary mb-3">
+              <!-- Populated via script.js -->
+            </select>
+
+            <label class="form-label text-white fw-semibold mb-2">2. Personal Fitting Photo</label>
+            <div class="d-flex gap-2">
+              <label class="btn btn-styleva-primary btn-sm flex-grow-1 cursor-pointer">
+                <i class="bi bi-upload me-1"></i> Upload Photo
+                <input type="file" accept="image/*" class="d-none" onchange="handleUserPhotoUpload(event)" />
+              </label>
+              <button class="btn btn-outline-light btn-sm" onclick="showToast('Webcam active preview simulated!')">
+                <i class="bi bi-webcam"></i> Camera
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-3 bg-dark border border-secondary">
+            <small class="text-white-50 d-block mb-1">Fitting Engine Status</small>
+            <span id="tryOnStatusBadge" class="badge bg-success px-3 py-2">Preview Ready: Oversized Street Jacket</span>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="tryon-container text-center">
+            <div class="tryon-preview-box">
+              <img id="tryOnBaseImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Virtual Try-On Base Model" class="tryon-preview-img" />
+              <img id="tryOnOverlayImg" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="Garment Overlay" class="tryon-garment-overlay" style="display:block; opacity: 0.9;" />
+            </div>
+            <p class="text-white-50 small mt-3 mb-0">
+              <i class="bi bi-info-circle me-1"></i> Drag or toggle garments to preview fit and layering.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       9. BEAUTY SECTION
+       ========================================== -->
+  <section id="beautySection" class="py-5 bg-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <img src="/src/assets/images/styleva_beauty_skincare_1786587858654.jpg" class="img-fluid rounded-4 shadow-md" alt="Styleva Beauty Essentials" referrerPolicy="no-referrer" />
+        </div>
+        <div class="col-lg-6">
+          <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Cosmetics & Glow</span>
+          <h2 class="font-heading display-6 mt-1 mb-3">Beauty, Your Way.</h2>
+          <p class="text-muted mb-4">Express your individuality with nourishing lip formulas, radiant powder blushes, and precision beauty tools crafted for clean, everyday elegance.</p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="p-3 rounded-3 bg-light">
+                <h6 class="font-heading mb-1"><i class="bi bi-heart text-rose me-2" style="color: var(--styleva-rose);"></i> Lip & Glow</h6>
+                <small class="text-muted">High-shine non-sticky glosses</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-3 bg-light">
+                <h6 class="font-heading mb-1"><i class="bi bi-stars text-rose me-2" style="color: var(--styleva-rose);"></i> Velvet Blush</h6>
+                <small class="text-muted">Buildable rosy radiance</small>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-styleva-dark" onclick="filterByMainCategory('Makeup')">
+            Shop Beauty Collection <i class="bi bi-arrow-right me-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       10. SKINCARE SECTION & ROUTINE BUILDER
+       ========================================== -->
+  <section id="skincareSection" class="py-5" style="background: var(--styleva-mist);">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+          <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Daily Regimen</span>
+          <h2 class="font-heading display-6 mt-1 mb-2">Build Your Skincare Routine</h2>
+          <p class="text-muted">Select your regimen preference to receive clean, hydrating product recommendations.</p>
+          
+          <div class="d-flex justify-content-center gap-3 mt-3">
+            <button class="btn btn-styleva-primary btn-sm" onclick="generateSkincareRoutine('morning')">Morning Glow Routine</button>
+            <button class="btn btn-styleva-outline btn-sm" onclick="generateSkincareRoutine('night')">Night Repair Routine</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div id="routineOutputContainer">
+            <div class="routine-step-card d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <h6 class="font-heading mb-1">1. Gentle Cleanse</h6>
+                <p class="text-muted small mb-0">Formulated for soft lipid barrier hydration.</p>
+                <span class="fw-bold text-rose small">Hydra-Clean Gentle Gel Cleanser (₦14,500)</span>
+              </div>
+              <button class="btn btn-sm btn-styleva-outline" onclick="addToCart(12)">Add Step</button>
+            </div>
+
+            <div class="routine-step-card d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <h6 class="font-heading mb-1">2. Hydrating Serum</h6>
+                <p class="text-muted small mb-0">Designed for instant plump moisture lock.</p>
+                <span class="fw-bold text-rose small">Radiant Glow Hydrating Serum (₦22,000)</span>
+              </div>
+              <button class="btn btn-sm btn-styleva-outline" onclick="addToCart(7)">Add Step</button>
+            </div>
+
+            <div class="routine-step-card d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <h6 class="font-heading mb-1">3. SPF 50 Shield</h6>
+                <p class="text-muted small mb-0">Popular choice for daily broad-spectrum protection.</p>
+                <span class="fw-bold text-rose small">Everyday SPF 50 Invisible Shield (₦18,500)</span>
+              </div>
+              <button class="btn btn-sm btn-styleva-outline" onclick="addToCart(8)">Add Step</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       11. EVERYDAY WELLNESS SECTION
+       ========================================== -->
+  <section id="wellnessSection" class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Self-Care & Living</span>
+        <h2 class="font-heading display-6 mt-1 mb-2">Everyday Wellness</h2>
+        <p class="text-muted">Elevate your daily rhythm with essential self-care, Mulberry silk sleep accessories, and aromatherapy.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm p-3">
+            <img src="https://images.unsplash.com/photo-1512290900673-34e83f23a9d7?auto=format&fit=crop&w=800&q=80" class="card-img-top rounded-3 mb-3" style="height: 220px; object-fit: cover;" alt="Mulberry Silk Sleep Mask" />
+            <h5 class="font-heading">Mulberry Silk Sleep Mask</h5>
+            <p class="text-muted small">100% 22 momme Mulberry silk for friction-free restful sleep.</p>
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <span class="fw-bold text-rose fs-5">₦15,000</span>
+              <button class="btn btn-sm btn-styleva-primary" onclick="addToCart(17)">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm p-3">
+            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80" class="card-img-top rounded-3 mb-3" style="height: 220px; object-fit: cover;" alt="Aromatherapy Diffuser" />
+            <h5 class="font-heading">Ultrasonic Aromatherapy Diffuser</h5>
+            <p class="text-muted small">Whisper-quiet ultrasonic mist diffuser with warm ambient light.</p>
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <span class="fw-bold text-rose fs-5">₦35,000</span>
+              <button class="btn btn-sm btn-styleva-primary" onclick="addToCart(18)">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm p-3">
+            <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80" class="card-img-top rounded-3 mb-3" style="height: 220px; object-fit: cover;" alt="Sporty Embroidered Logo Cap" />
+            <h5 class="font-heading">Sporty Signature Logo Cap</h5>
+            <p class="text-muted small">Cotton twill 6-panel adjustable cap with Styleva signature crown.</p>
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <span class="fw-bold text-rose fs-5">₦12,000</span>
+              <button class="btn btn-sm btn-styleva-primary" onclick="addToCart(19)">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       12. STYLEVA LOOKBOOK EDITORIAL
+       ========================================== -->
+  <section class="py-5" style="background: var(--styleva-mist);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-rose fw-semibold text-uppercase tracking-wider small" style="color: var(--styleva-deep-rose);">Style Gallery</span>
+        <h2 class="font-heading display-6 mt-1 mb-2">Styleva Editorial Lookbook</h2>
+        <p class="text-muted">Explore seasonal lookbook concepts curated by our lead fashion stylists.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="lookbook-card">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="The Minimalist Edit" class="lookbook-img" />
+            <div class="lookbook-overlay">
+              <span class="badge bg-white text-dark mb-2 me-auto">The Minimalist</span>
+              <h4 class="font-heading text-white">Clean Lines & Soft Tones</h4>
+              <p class="small text-white-50 mb-3">Tailored trousers with oversized knitwear for quiet luxury.</p>
+              <button class="btn btn-sm btn-outline-light me-auto" onclick="filterByMainCategory('Fashion')">Explore Look</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="lookbook-card">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="The Streetwear Edit" class="lookbook-img" />
+            <div class="lookbook-overlay">
+              <span class="badge bg-white text-dark mb-2 me-auto">The Streetwear Edit</span>
+              <h4 class="font-heading text-white">Urban Edge & Comfort</h4>
+              <p class="small text-white-50 mb-3">Oversized utility jackets and chunky rubber sneakers.</p>
+              <button class="btn btn-sm btn-outline-light me-auto" onclick="filterByMainCategory('Fashion')">Explore Look</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="lookbook-card">
+            <img src="/src/assets/images/styleva_lookbook_banner_1786587873194.jpg" alt="The Soft Girl Edit" class="lookbook-img" referrerPolicy="no-referrer" />
+            <div class="lookbook-overlay">
+              <span class="badge bg-white text-dark mb-2 me-auto">The Soft Girl Edit</span>
+              <h4 class="font-heading text-white">Rose Petal Elegance</h4>
+              <p class="small text-white-50 mb-3">Silk slip silhouettes accompanied by glowing rose blush.</p>
+              <button class="btn btn-sm btn-outline-light me-auto" onclick="filterByMainCategory('Fashion')">Explore Look</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       13. PROMOTIONAL BANNER SECTION
+       ========================================== -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="p-5 rounded-4 position-relative overflow-hidden text-white" style="background: linear-gradient(135deg, #171717 0%, #333333 100%);">
+        <div class="row align-items-center position-relative z-1">
+          <div class="col-lg-8">
+            <span class="badge bg-rose text-white mb-3" style="background: var(--styleva-rose);">All-In-One Lifestyle</span>
+            <h2 class="font-heading display-5 text-white mb-3">One Platform. Your Entire Look.</h2>
+            <p class="lead text-white-50 mb-4">
+              From clothing, shoes, and bags to cosmetics, skincare routines, and everyday wellness — Styleva brings complete confidence to your wardrobe.
+            </p>
+            <a href="#shopSection" class="btn btn-styleva-primary px-4 py-3">
+              Explore Everything <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       14. CONTACT ME SECTION
+       ========================================== -->
+  <section id="contactSection" class="py-5 border-top border-bottom" style="background: var(--hd-bg-deep);">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="product-badge product-badge-tryon mb-2"><i class="bi bi-chat-dots me-1"></i> DIRECT CHANNELS</span>
+        <h2 class="font-heading display-6 mb-2">CONTACT ME // GET IN TOUCH</h2>
+        <p class="text-muted max-w-2xl mx-auto">
+          Have questions about sizing, customized outfit orders, or beauty consultations? Connect with me directly on any of my official handles below.
+        </p>
+      </div>
+
+      <!-- Social & Contact Cards Grid -->
+      <div class="row g-4 mb-5">
+        <!-- WhatsApp -->
+        <div class="col-6 col-md-3">
+          <div class="contact-card text-center">
+            <div class="contact-icon-box mx-auto">
+              <i class="bi bi-whatsapp"></i>
+            </div>
+            <h5 class="font-heading fs-6 mb-1">WhatsApp</h5>
+            <p class="text-muted small mb-3 text-break">wa.me/+2348082977161</p>
+            <a href="https://wa.me/+2348082977161" target="_blank" rel="noopener noreferrer" class="btn-contact-action">
+              <i class="bi bi-chat-text-fill"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- TikTok -->
+        <div class="col-6 col-md-3">
+          <div class="contact-card text-center">
+            <div class="contact-icon-box mx-auto">
+              <i class="bi bi-tiktok"></i>
+            </div>
+            <h5 class="font-heading fs-6 mb-1">TikTok</h5>
+            <p class="text-muted small mb-3 text-break">www.tiktok.com/thelil_monsterx</p>
+            <a href="https://www.tiktok.com/@thelil_monsterx" target="_blank" rel="noopener noreferrer" class="btn-contact-action">
+              <i class="bi bi-play-circle-fill"></i> Follow on TikTok
+            </a>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-6 col-md-3">
+          <div class="contact-card text-center">
+            <div class="contact-icon-box mx-auto">
+              <i class="bi bi-envelope-at"></i>
+            </div>
+            <h5 class="font-heading fs-6 mb-1">Email</h5>
+            <p class="text-muted small mb-3 text-break">Justishy012@icloud.com</p>
+            <a href="mailto:Justishy012@icloud.com" class="btn-contact-action">
+              <i class="bi bi-send-fill"></i> Send Email
+            </a>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="col-6 col-md-3">
+          <div class="contact-card text-center">
+            <div class="contact-icon-box mx-auto">
+              <i class="bi bi-instagram"></i>
+            </div>
+            <h5 class="font-heading fs-6 mb-1">Instagram</h5>
+            <p class="text-muted small mb-3 text-break">www.Instagram.com/thelil_monsterx</p>
+            <a href="https://www.instagram.com/thelil_monsterx" target="_blank" rel="noopener noreferrer" class="btn-contact-action">
+              <i class="bi bi-camera-fill"></i> View Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Message Form -->
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="quiz-container">
+            <h4 class="font-heading mb-3"><i class="bi bi-envelope-paper me-2 text-rose"></i> Direct Message Form</h4>
+            <form onsubmit="handleContactFormSubmit(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Your Name *</label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Enter your full name" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Your Email Address *</label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="name@example.com" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Subject</label>
+                  <input type="text" id="contactSubject" class="form-control" placeholder="e.g. Outfit Fitting Inquiry / Bulk Order" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Message *</label>
+                  <textarea id="contactMessage" class="form-control" rows="4" placeholder="How can I assist you today?" required></textarea>
+                </div>
+                <div class="col-12 text-end">
+                  <button type="submit" class="btn btn-styleva-primary px-4">
+                    <i class="bi bi-send me-1"></i> Send Direct Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       15. NEWSLETTER SECTION
+       ========================================== -->
+  <section class="py-5" style="background: var(--styleva-mist);">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-6">
+          <i class="bi bi-envelope-heart fs-1 text-rose mb-2 d-block" style="color: var(--styleva-rose);"></i>
+          <h3 class="font-heading mb-2">Stay In Style.</h3>
+          <p class="text-muted mb-4">Subscribe to receive new arrivals, exclusive style lookbooks, and personalized recommendations.</p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="d-flex gap-2">
+            <input type="email" id="newsletterEmail" class="form-control form-control-lg fs-6" placeholder="Enter your email address" required />
+            <button type="submit" class="btn btn-styleva-primary px-4">Join Styleva</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       15. FOOTER
+       ========================================== -->
+  <footer class="footer-styleva">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+          <img src="/assets/logo/styleva-logo-white.svg" alt="Styleva White Logo" class="brand-logo-footer mb-3" />
+          <p class="text-white-50 small pe-lg-4">
+            Styleva is a fashion, beauty, skincare, healthcare, and lifestyle shopping platform. Discover your style, build your look, and shop with confidence.
+          </p>
+          <div class="d-flex gap-3 fs-5 mt-3">
+            <a href="#" class="text-white-50"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white-50"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="text-white-50"><i class="bi bi-pinterest"></i></a>
+            <a href="#" class="text-white-50"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title">Shop</h6>
+          <ul class="footer-links">
+            <li><a href="#shopSection" onclick="filterByMainCategory('Fashion')">Fashion</a></li>
+            <li><a href="#shopSection" onclick="filterByMainCategory('Shoes')">Shoes</a></li>
+            <li><a href="#shopSection" onclick="filterByMainCategory('Bags')">Bags & Totes</a></li>
+            <li><a href="#beautySection">Beauty & Makeup</a></li>
+            <li><a href="#skincareSection">Skincare</a></li>
+            <li><a href="#wellnessSection">Wellness</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title">Discover</h6>
+          <ul class="footer-links">
+            <li><a href="#styleQuizSection">Style Quiz</a></li>
+            <li><a href="#outfitsSection">Outfit Matcher</a></li>
+            <li><a href="#virtualTryOnSection">Virtual Try-On</a></li>
+            <li><a href="#skincareSection">Routine Builder</a></li>
+            <li><a href="#heroSection">Editorial Lookbook</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title">Support</h6>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showToast('Customer support chat active')">Help Center</a></li>
+            <li><a href="#" onclick="showToast('Standard 3-5 day nationwide delivery')">Shipping & Delivery</a></li>
+            <li><a href="#" onclick="showToast('Free 30-day hassle-free returns')">Returns & Exchanges</a></li>
+            <li><a href="#" onclick="showToast('Order tracking active')">Track My Order</a></li>
+            <li><a href="#">Contact Stylist</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title">Legal</h6>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Preferences</a></li>
+            <li><a href="#">Authenticity Guarantee</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-top border-secondary pt-4 d-flex flex-wrap align-items-center justify-content-between gap-3 text-white-50 small">
+        <p class="mb-0">&copy; 2026 Styleva Inc. All rights reserved. Built with precision for modern lifestyle discovery.</p>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-secondary">Paystack</span>
+          <span class="badge bg-secondary">Flutterwave</span>
+          <span class="badge bg-secondary">Visa / Mastercard</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODALS & OFFCANVAS COMPONENTS
+       ========================================== -->
+
+  <!-- Quick View Modal -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 overflow-hidden">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <img id="qvProductImage" src="" alt="Product Quick View" class="w-100 rounded-3 object-fit-cover" style="height: 380px;" />
+            </div>
+            <div class="col-md-6 d-flex flex-direction-column">
+              <small id="qvProductCategory" class="text-uppercase text-muted fw-semibold mb-1"></small>
+              <h3 id="qvProductTitle" class="font-heading mb-2"></h3>
+              <div id="qvProductPrice" class="fs-4 fw-bold text-rose mb-3" style="color: var(--styleva-deep-rose);"></div>
+              <p id="qvProductDescription" class="text-muted small mb-3"></p>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold small mb-1">Select Size:</label>
+                <div id="qvSizeContainer" class="d-flex gap-2"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold small mb-1">Select Color:</label>
+                <div id="qvColorContainer" class="d-flex gap-2"></div>
+              </div>
+
+              <div class="mt-auto vstack gap-2">
+                <button id="qvAddBtn" class="btn btn-styleva-primary w-100">
+                  <i class="bi bi-bag-plus me-1"></i> Add to Shopping Bag
+                </button>
+                <button id="qvTryOnBtn" class="btn btn-styleva-dark w-100" style="display:none;">
+                  <i class="bi bi-camera me-1"></i> Try On Virtually
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-heading" id="cartOffcanvasLabel"><i class="bi bi-bag me-2"></i> Your Shopping Bag</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartItemsContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+    <div class="offcanvas-footer p-3 bg-light border-top">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span class="fw-semibold">Subtotal:</span>
+        <span id="cartSubtotalAmount" class="fw-bold fs-5 text-rose" style="color: var(--styleva-deep-rose);">₦0</span>
+      </div>
+      <button class="btn btn-styleva-primary w-100 py-2" onclick="openCheckoutModal()">
+        Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title font-heading"><i class="bi bi-credit-card text-rose me-2"></i> Order Checkout & Delivery</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4">
+            <!-- Order Summary Column -->
+            <div class="col-md-5 border-end">
+              <h6 class="font-heading mb-3"><i class="bi bi-bag-check me-1"></i> Summary</h6>
+              <div id="checkoutSummaryItems" class="mb-3" style="max-height: 220px; overflow-y: auto;">
+                <!-- Dynamically filled -->
+              </div>
+              <div class="border-top pt-3 space-y-2">
+                <div class="d-flex justify-content-between small">
+                  <span class="text-muted">Subtotal:</span>
+                  <span id="chkSubtotal" class="fw-bold">₦0</span>
+                </div>
+                <div class="d-flex justify-content-between small">
+                  <span class="text-muted">Delivery Fee:</span>
+                  <span id="chkShipping" class="fw-bold text-success">FREE</span>
+                </div>
+                <div class="d-flex justify-content-between fs-6 fw-bold border-top pt-2 mt-2">
+                  <span>Total Amount:</span>
+                  <span id="chkTotal" class="text-rose">₦0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Details Column -->
+            <div class="col-md-7">
+              <h6 class="font-heading mb-3"><i class="bi bi-person-lines-fill me-1"></i> Shipping & Payment Information</h6>
+              <form onsubmit="processCheckout(event)">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Full Name *</label>
+                    <input type="text" id="chkName" class="form-control" placeholder="e.g. Justish Y." required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Phone Number *</label>
+                    <input type="tel" id="chkPhone" class="form-control" placeholder="+234 808 297 7161" required />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold">Email Address *</label>
+                    <input type="email" id="chkEmail" class="form-control" placeholder="Justishy012@icloud.com" required />
+                  </div>
+                  <div class="col-md-8">
+                    <label class="form-label small fw-semibold">Delivery Address *</label>
+                    <input type="text" id="chkAddress" class="form-control" placeholder="Street address & apartment" required />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold">City / State *</label>
+                    <input type="text" id="chkCity" class="form-control" placeholder="Lagos, Nigeria" required />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold">Payment Option *</label>
+                    <select id="chkPayment" class="form-select" required>
+                      <option value="Debit Card / Paystack">Debit Card / Paystack</option>
+                      <option value="Instant Bank Transfer">Instant Bank Transfer</option>
+                      <option value="Pay on Delivery">Pay on Delivery</option>
+                    </select>
+                  </div>
+                  <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-styleva-primary w-100 py-2">
+                      <i class="bi bi-check-circle-fill me-1"></i> Place Order Now
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders List Modal -->
+  <div class="modal fade" id="ordersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title font-heading"><i class="bi bi-receipt text-rose me-2"></i> My Order History</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="ordersListContainer">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal fade" id="wishlistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title font-heading"><i class="bi bi-heart text-rose me-2" style="color: var(--styleva-rose);"></i> Saved Wishlist</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="wishlistItemsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas Nav -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNavOffcanvas" aria-labelledby="mobileNavOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <img src="/assets/logo/styleva-logo-white.svg" alt="Styleva Logo" style="height: 38px;" />
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column gap-2">
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#heroSection" data-bs-dismiss="offcanvas">Home</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#shopSection" data-bs-dismiss="offcanvas">Shop Catalog</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#outfitsSection" data-bs-dismiss="offcanvas">Outfit Matcher</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#virtualTryOnSection" data-bs-dismiss="offcanvas">Virtual Try-On</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#beautySection" data-bs-dismiss="offcanvas">Beauty & Cosmetics</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#skincareSection" data-bs-dismiss="offcanvas">Skincare Regimen</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#wellnessSection" data-bs-dismiss="offcanvas">Wellness</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#" data-bs-toggle="modal" data-bs-target="#ordersModal" data-bs-dismiss="offcanvas">My Orders</a></li>
+        <li class="nav-item"><a class="nav-link font-heading fs-5 text-dark" href="#contactSection" data-bs-dismiss="offcanvas">Contact Me</a></li>
+      </ul>
+      <div class="mt-4 pt-3 border-top">
+        <a href="#styleQuizSection" class="btn btn-styleva-primary w-100" data-bs-dismiss="offcanvas">
+          <i class="bi bi-stars"></i> Find My Style
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Styleva Master JS Script -->
+  <script src="/script.js"></script>
+</body>
+</html>

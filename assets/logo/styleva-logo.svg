@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" width="100%" height="100%">
+  <defs>
+    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E56B7F" />
+      <stop offset="100%" stop-color="#B83F58" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E56B7F" />
+      <stop offset="100%" stop-color="#171717" />
+    </linearGradient>
+  </defs>
+
+  <!-- Crown Icon -->
+  <g transform="translate(18, 12) scale(0.75)">
+    <path d="M 35 18 L 48 38 L 70 20 L 92 38 L 105 18 L 100 52 L 40 52 Z" fill="url(#roseGrad)" />
+    <circle cx="35" cy="16" r="4" fill="#E56B7F" />
+    <circle cx="70" cy="17" r="4.5" fill="#E56B7F" />
+    <circle cx="105" cy="16" r="4" fill="#E56B7F" />
+  </g>
+
+  <!-- Main 'S' Emblem with Silhouette Details -->
+  <g transform="translate(15, 30)">
+    <!-- Main Swash S -->
+    <path d="M 65 15 C 38 12, 22 28, 26 48 C 30 65, 68 62, 70 82 C 72 104, 38 108, 18 95 C 15 93, 12 96, 14 99 C 28 116, 76 122, 85 92 C 92 68, 44 65, 42 46 C 40 30, 62 25, 78 32 C 81 33, 83 29, 81 27 C 76 20, 71 16, 65 15 Z" fill="#171717" />
+    
+    <!-- Woman Silhouette Face -->
+    <path d="M 48 32 C 54 36, 56 42, 54 48 C 51 54, 44 56, 40 54 C 42 46, 46 38, 48 32 Z" fill="url(#roseGrad)" opacity="0.9" />
+
+    <!-- Hanger Detail -->
+    <path d="M 75 35 Q 85 25 95 35 L 105 45 L 65 45 Z" fill="none" stroke="#E56B7F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 85 25 Q 85 20 89 22" fill="none" stroke="#E56B7F" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Shopping Bag -->
+    <rect x="5" y="65" width="22" height="24" rx="3" fill="url(#roseGrad)" opacity="0.85" />
+    <path d="M 10 65 C 10 59, 22 59, 22 65" fill="none" stroke="#171717" stroke-width="2" />
+
+    <!-- Makeup Brush -->
+    <line x1="28" y1="85" x2="12" y2="105" stroke="#171717" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 28 85 L 33 78 C 36 74, 40 76, 38 81 Z" fill="#E56B7F" />
+
+    <!-- Sparkles -->
+    <path d="M 95 65 L 97 70 L 102 72 L 97 74 L 95 79 L 93 74 L 88 72 L 93 70 Z" fill="#E56B7F" />
+    <path d="M 88 90 L 89 93 L 92 94 L 89 95 L 88 98 L 87 95 L 84 94 L 87 93 Z" fill="#E56B7F" opacity="0.7" />
+  </g>
+
+  <!-- Wordmark Text "Styleva" -->
+  <text x="135" y="92" font-family="'Playfair Display', Georgia, serif" font-size="64" font-weight="700" letter-spacing="-0.5" fill="#171717">
+    Style<tspan fill="url(#roseGrad)">va</tspan>
+  </text>
+
+  <!-- Subtitle Tagline "SHOP · TRY · GLOW · LIVE" -->
+  <line x1="135" y1="120" x2="200" y2="120" stroke="#E56B7F" stroke-width="1.5" opacity="0.8" />
+  <text x="210" y="124" font-family="'Poppins', sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#171717" opacity="0.9">
+    SHOP <tspan fill="#E56B7F">•</tspan> TRY <tspan fill="#E56B7F">•</tspan> GLOW <tspan fill="#E56B7F">•</tspan> LIVE
+  </text>
+  <line x1="435" y1="120" x2="500" y2="120" stroke="#E56B7F" stroke-width="1.5" opacity="0.8" />
+</svg>

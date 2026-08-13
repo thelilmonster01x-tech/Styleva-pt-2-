@@ -1,0 +1,6 @@
+{
+  "name": "Styleva - Fashion, Beauty, Skincare & Wellness",
+  "description": "Discover fashion, beauty, skincare and wellness products with personalized outfit recommendations, virtual try-on, lookbooks, and routine builders.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
