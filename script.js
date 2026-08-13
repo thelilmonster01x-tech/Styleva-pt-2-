@@ -1044,17 +1044,24 @@ function processCheckout(e) {
   const subtotal = cartState.reduce((sum, item) => sum + (item.price * item.qty), 0);
   const shipping = subtotal >= 100000 ? 0 : 2500;
   const total = subtotal + shipping;
+  const timestamp = Date.now();
   
   const newOrder = {
     id: 'STV-' + Math.floor(100000 + Math.random() * 900000),
     date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+    createdAt: timestamp,
     customer: { name, email, phone, address: `${address}, ${city}` },
-    items: [...cartState],
+    items: cartState.map((item, idx) => ({
+      ...item,
+      itemId: 'itm_' + timestamp + '_' + idx,
+      stage: 'Processing',
+      stageUpdated: timestamp
+    })),
     subtotal,
     shipping,
     total,
     paymentMethod,
-    status: 'Confirmed'
+    status: 'Processing'
   };
   
   ordersState.unshift(newOrder);
@@ -1074,7 +1081,7 @@ function processCheckout(e) {
     if (modal) modal.hide();
   }
   
-  showToast(`Order Placed Successfully! Order ID: #${newOrder.id}`);
+  showToast(`Order Placed Successfully! Real-time tracking enabled for Order #${newOrder.id}`);
   
   // Open Orders modal to display confirmation
   renderOrdersList();
@@ -1085,6 +1092,88 @@ function processCheckout(e) {
   }
 }
 
+// REAL-TIME ORDER STAGE LOGIC
+function getItemCurrentStage(item, order) {
+  if (item.stage) return item.stage;
+  const elapsedSeconds = (Date.now() - (order.createdAt || Date.now())) / 1000;
+  if (elapsedSeconds < 30) return 'Processing';
+  if (elapsedSeconds < 90) return 'Shipped';
+  return 'Delivered';
+}
+
+function advanceItemStage(orderId, itemId) {
+  const order = ordersState.find(o => o.id === orderId);
+  if (!order) return;
+  
+  const item = order.items.find(i => i.itemId === itemId);
+  if (!item) return;
+  
+  const current = getItemCurrentStage(item, order);
+  let nextStage = 'Processing';
+  if (current === 'Processing') nextStage = 'Shipped';
+  else if (current === 'Shipped') nextStage = 'Delivered';
+  else if (current === 'Delivered') nextStage = 'Processing';
+  
+  item.stage = nextStage;
+  item.stageUpdated = Date.now();
+  
+  // Update overall order status based on items
+  const stages = order.items.map(i => getItemCurrentStage(i, order));
+  if (stages.every(s => s === 'Delivered')) order.status = 'Delivered';
+  else if (stages.some(s => s === 'Shipped' || s === 'Delivered')) order.status = 'In Transit / Shipped';
+  else order.status = 'Processing';
+  
+  localStorage.setItem('styleva_orders', JSON.stringify(ordersState));
+  renderOrdersList();
+  showToast(`Item "${item.name}" updated to stage: ${nextStage}!`);
+}
+
+function advanceAllOrderItems(orderId) {
+  const order = ordersState.find(o => o.id === orderId);
+  if (!order) return;
+  
+  let newStage = 'Shipped';
+  const firstStage = getItemCurrentStage(order.items[0], order);
+  if (firstStage === 'Processing') newStage = 'Shipped';
+  else if (firstStage === 'Shipped') newStage = 'Delivered';
+  else newStage = 'Processing';
+  
+  order.items.forEach(item => {
+    item.stage = newStage;
+    item.stageUpdated = Date.now();
+  });
+  
+  order.status = newStage === 'Delivered' ? 'Delivered' : (newStage === 'Shipped' ? 'In Transit / Shipped' : 'Processing');
+  
+  localStorage.setItem('styleva_orders', JSON.stringify(ordersState));
+  renderOrdersList();
+  showToast(`All items in Order #${orderId} updated to: ${newStage}!`);
+}
+
+function createDemoOrder() {
+  const demoOrder = {
+    id: 'STV-' + Math.floor(100000 + Math.random() * 900000),
+    date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+    createdAt: Date.now() - 15000,
+    customer: { name: 'Justish Y.', email: 'Justishy012@icloud.com', phone: '+234 808 297 7161', address: 'Plot 12 Victoria Island, Lagos' },
+    items: [
+      { ...PRODUCTS[0], itemId: 'itm_demo_1', qty: 1, size: 'L', color: 'Black', stage: 'Processing', stageUpdated: Date.now() - 15000 },
+      { ...PRODUCTS[5], itemId: 'itm_demo_2', qty: 2, size: 'Standard', color: 'Rose Quartz', stage: 'Shipped', stageUpdated: Date.now() - 10000 }
+    ],
+    subtotal: 70000,
+    shipping: 0,
+    total: 70000,
+    paymentMethod: 'Debit Card / Paystack',
+    status: 'In Transit / Shipped'
+  };
+  
+  ordersState.unshift(demoOrder);
+  localStorage.setItem('styleva_orders', JSON.stringify(ordersState));
+  updateOrdersBadge();
+  renderOrdersList();
+  showToast('Demo tracking order generated! Watch items progress through stages.');
+}
+
 function renderOrdersList() {
   const container = document.getElementById('ordersListContainer');
   if (!container) return;
@@ -1092,53 +1181,165 @@ function renderOrdersList() {
   if (ordersState.length === 0) {
     container.innerHTML = `
       <div class="text-center py-5">
-        <i class="bi bi-receipt fs-1 text-muted d-block mb-3"></i>
+        <i class="bi bi-broadcast fs-1 text-muted d-block mb-3"></i>
         <h5 class="font-heading mb-2">No Active Orders Found</h5>
-        <p class="text-muted small mb-4">You haven't placed any orders yet. Browse our catalog and style yourself today!</p>
-        <button class="btn btn-styleva-primary px-4" data-bs-dismiss="modal">
-          Start Shopping <i class="bi bi-bag-plus ms-1"></i>
-        </button>
+        <p class="text-muted small mb-4">You haven't placed any orders yet. Place a new order or generate a live demo order to test tracking!</p>
+        <div class="d-flex justify-content-center gap-2">
+          <button class="btn btn-styleva-primary px-4" data-bs-dismiss="modal">
+            Start Shopping <i class="bi bi-bag-plus ms-1"></i>
+          </button>
+          <button class="btn btn-styleva-outline px-4" onclick="createDemoOrder()">
+            <i class="bi bi-lightning-charge me-1"></i> Demo Tracking Order
+          </button>
+        </div>
       </div>
     `;
     return;
   }
   
-  container.innerHTML = ordersState.map(ord => `
-    <div class="order-card">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
-        <div>
-          <span class="order-header-badge me-2">#${ord.id}</span>
-          <span class="text-muted small">${ord.date}</span>
-        </div>
-        <div class="d-flex align-items-center gap-2">
-          <span class="badge border order-status-confirmed"><i class="bi bi-check-circle-fill me-1"></i> ${ord.status}</span>
-          <span class="fw-bold text-rose fs-6">${formatPrice(ord.total)}</span>
-        </div>
+  container.innerHTML = `
+    <div class="d-flex align-items-center justify-content-between bg-dark p-3 rounded mb-4 border border-secondary border-opacity-25">
+      <div class="d-flex align-items-center gap-2">
+        <span class="spinner-grow spinner-grow-sm text-success" role="status" aria-hidden="true"></span>
+        <span class="fw-semibold small"><i class="bi bi-broadcast me-1 text-cyan"></i> Real-Time Live Order Dispatch Active</span>
       </div>
-      
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        ${ord.items.map(item => `
-          <div class="d-flex align-items-center gap-2 bg-dark p-2 rounded border border-secondary border-opacity-25" style="min-width: 200px; flex: 1;">
-            <img src="${item.image}" alt="${item.name}" class="order-item-thumb" />
-            <div>
-              <div class="fw-semibold fs-7 text-truncate" style="max-width: 140px;">${item.name}</div>
-              <small class="text-muted d-block">Qty: ${item.qty} × ${formatPrice(item.price)}</small>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-      
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
-        <div class="small text-muted">
-          <i class="bi bi-geo-alt me-1"></i> Deliver to: <strong>${ord.customer.name}</strong> (${ord.customer.address})
-        </div>
-        <button class="btn btn-sm btn-styleva-outline" onclick="reorderOrderItems('${ord.id}')">
-          <i class="bi bi-arrow-repeat me-1"></i> Reorder All
-        </button>
-      </div>
+      <button class="btn btn-sm btn-styleva-outline fs-7" onclick="createDemoOrder()">
+        <i class="bi bi-plus-circle me-1"></i> Add Demo Order
+      </button>
     </div>
-  `).join('');
+  ` + ordersState.map(ord => {
+    // Sanitize item structures if missing fields
+    if (!ord.items) ord.items = [];
+    ord.items = ord.items.map((item, idx) => ({
+      ...item,
+      itemId: item.itemId || ('itm_' + ord.id + '_' + idx)
+    }));
+    
+    return `
+      <div class="order-card">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+          <div>
+            <span class="order-header-badge me-2">#${ord.id}</span>
+            <span class="text-muted small">${ord.date}</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-xs btn-styleva-outline py-1 px-2 fs-7" onclick="advanceAllOrderItems('${ord.id}')" title="Advance all items to next stage">
+              <i class="bi bi-fast-forward-fill text-warning me-1"></i> Advance Order Stage
+            </button>
+            <span class="badge border order-status-confirmed"><i class="bi bi-shield-check me-1"></i> ${ord.status || 'Processing'}</span>
+            <span class="fw-bold text-rose fs-6">${formatPrice(ord.total)}</span>
+          </div>
+        </div>
+        
+        <!-- ITEM REAL-TIME TRACKING LIST -->
+        <div class="space-y-3 mb-3">
+          ${ord.items.map(item => {
+            const currentStage = getItemCurrentStage(item, ord);
+            let stageBadgeClass = 'stage-badge-processing';
+            let stageIcon = 'bi-box-seam';
+            let stageLabel = 'Processing';
+            let progressWidth = '0%';
+            let statusDetail = 'Warehouse team is inspecting & packing your item.';
+
+            if (currentStage === 'Shipped') {
+              stageBadgeClass = 'stage-badge-shipped';
+              stageIcon = 'bi-truck';
+              stageLabel = 'Shipped';
+              progressWidth = '50%';
+              statusDetail = `In transit via Styleva Express Courier • Waybill #${item.itemId ? item.itemId.slice(-6) : 'STV482'}`;
+            } else if (currentStage === 'Delivered') {
+              stageBadgeClass = 'stage-badge-delivered';
+              stageIcon = 'bi-check-circle-fill';
+              stageLabel = 'Delivered';
+              progressWidth = '100%';
+              statusDetail = `Delivered & signed for at ${ord.customer?.address || 'destination'}.`;
+            }
+
+            const isProcessingActive = currentStage === 'Processing';
+            const isProcessingDone = currentStage === 'Shipped' || currentStage === 'Delivered';
+            const isShippedActive = currentStage === 'Shipped';
+            const isShippedDone = currentStage === 'Delivered';
+            const isDeliveredActive = currentStage === 'Delivered';
+
+            return `
+              <div class="order-item-card">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                  <div class="d-flex align-items-center gap-3">
+                    <img src="${item.image}" alt="${item.name}" class="order-item-thumb" />
+                    <div>
+                      <h6 class="fw-bold mb-1 fs-6">${item.name}</h6>
+                      <div class="text-muted small">
+                        ${item.size ? 'Size: ' + item.size + ' • ' : ''}${item.color ? 'Color: ' + item.color + ' • ' : ''}Qty: ${item.qty} (${formatPrice(item.price)})
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge ${stageBadgeClass} px-2 py-1"><i class="bi ${stageIcon} me-1"></i> ${stageLabel}</span>
+                    <button class="btn btn-sm btn-styleva-outline py-0 px-2 fs-7" onclick="advanceItemStage('${ord.id}', '${item.itemId}')" title="Advance item stage">
+                      Stage <i class="bi bi-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Item Progress Stepper -->
+                <div class="item-stepper-wrapper">
+                  <div class="item-stepper">
+                    <div class="item-stepper-progress" style="width: ${progressWidth};"></div>
+                    
+                    <!-- Processing Node -->
+                    <div class="stepper-node ${isProcessingDone ? 'completed' : ''} ${isProcessingActive ? 'active' : ''}">
+                      <div class="stepper-icon-box">
+                        <i class="bi ${isProcessingDone ? 'bi-check-lg' : 'bi-box-seam'}"></i>
+                      </div>
+                      <span>Processing</span>
+                    </div>
+
+                    <!-- Shipped Node -->
+                    <div class="stepper-node shipped ${isShippedDone ? 'completed' : ''} ${isShippedActive ? 'active' : ''}">
+                      <div class="stepper-icon-box">
+                        <i class="bi ${isShippedDone ? 'bi-check-lg' : 'bi-truck'}"></i>
+                      </div>
+                      <span>Shipped</span>
+                    </div>
+
+                    <!-- Delivered Node -->
+                    <div class="stepper-node ${isDeliveredActive ? 'completed active' : ''}">
+                      <div class="stepper-icon-box">
+                        <i class="bi bi-house-check"></i>
+                      </div>
+                      <span>Delivered</span>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between mt-2 pt-1 small text-muted">
+                    <span class="text-truncate" style="max-width: 80%;"><i class="bi bi-info-circle me-1"></i> ${statusDetail}</span>
+                    <span class="font-monospace fs-7 text-cyan"><i class="bi bi-broadcast me-1 text-success"></i> Live</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
+          <div class="small text-muted">
+            <i class="bi bi-geo-alt me-1"></i> Deliver to: <strong>${ord.customer?.name || 'Customer'}</strong> (${ord.customer?.address || 'N/A'})
+          </div>
+          <button class="btn btn-sm btn-styleva-outline" onclick="reorderOrderItems('${ord.id}')">
+            <i class="bi bi-arrow-repeat me-1"></i> Reorder All
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
+
+// Live background timer to update tracking modal if open
+setInterval(() => {
+  const modalEl = document.getElementById('ordersModal');
+  if (modalEl && modalEl.classList.contains('show')) {
+    renderOrdersList();
+  }
+}, 8000);
 
 function reorderOrderItems(orderId) {
   const order = ordersState.find(o => o.id === orderId);
